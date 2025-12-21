@@ -56,16 +56,16 @@ namespace Housemate
 
         private unsafe void PlacardRender(float renderDistance)
         {
-            var placardIdOffset = 120;
+            var placardIdOffset = 124;
 
             if (!Data.TryGetLandSetDict(Mem.GetTerritoryTypeId(), out var landSets)) return;
 
             foreach (var obj in DalamudApi.ObjectTable)
             {
-                if (DalamudApi.ClientState.LocalPlayer == null) continue;
+                if (DalamudApi.ObjectTable.LocalPlayer == null) continue;
                 var placardId = *(uint*) ((byte*) obj.Address.ToPointer() + placardIdOffset);
                 if (!landSets.TryGetValue(placardId, out var landSet)) continue;
-                if (Vector3.Distance(DalamudApi.ClientState.LocalPlayer.Position, obj.Position) > renderDistance) continue;
+                if (Vector3.Distance(DalamudApi.ObjectTable.LocalPlayer.Position, obj.Position) > renderDistance) continue;
 
                 DrawPlotPlate(obj, placardId, landSet);
             }
@@ -93,7 +93,7 @@ namespace Housemate
 		                objectName = furnitureObject.Item.Value.Name.ToString();
                 }
 
-                var nPos = DalamudApi.ClientState.LocalPlayer?.Position;
+                var nPos = DalamudApi.ObjectTable.LocalPlayer?.Position;
 
                 if (!nPos.HasValue || !DalamudApi.GameGui.WorldToScreen(new Vector3 {X = hObject->X, Y = hObject->Y, Z = hObject->Z}, out var screenCoords)) continue;
 
@@ -283,12 +283,16 @@ namespace Housemate
             {
                 start = 0;
                 end = 30;
+                DalamudApi.PluginLog.Debug("using base ward");
             }
             else if (basePlot.Length == 0 && subPlot.Length != 0)
             {
                 start = 30;
                 end = 60;
+                DalamudApi.PluginLog.Debug("using sub ward");
             }
+            
+            DalamudApi.PluginLog.Debug($"using plots {start}-{end}");
 
             for (var plotId = start; plotId < end; plotId++)
             {
@@ -365,7 +369,7 @@ namespace Housemate
             ImGui.SetColumnWidth(0, 61f);
             ImGui.SetColumnWidth(1, 300f);
 
-            var nPos = DalamudApi.ClientState.LocalPlayer?.Position;
+            var nPos = DalamudApi.ObjectTable.LocalPlayer?.Position;
             if (!nPos.HasValue)
             {
                 ImGui.EndChild();

@@ -1,6 +1,6 @@
-﻿<Project Sdk="Dalamud.NET.Sdk/13.0.0">
+﻿<Project Sdk="Dalamud.NET.Sdk/14.0.1">
   <PropertyGroup>
-    <PluginVersion>1.0.3.4</PluginVersion>
+    <PluginVersion>1.0.3.5</PluginVersion>
   </PropertyGroup>
   
   <PropertyGroup>
