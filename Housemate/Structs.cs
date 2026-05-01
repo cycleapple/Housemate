@@ -45,10 +45,10 @@ namespace Housemate
     // Just easier to move around and can have methods
     public struct CommonLandSet
     {
-        public uint LandRange;
+        public uint MapRange;
         public uint PlacardId;
 
-        public uint UnknownRange1;
+        public uint RoomExit;
 
         public uint InitialPrice;
         public byte Size;
@@ -57,9 +57,9 @@ namespace Housemate
         public static CommonLandSet FromExd(HousingLandSet.LandSetStruct lset, int index)
         {
             var ret = new CommonLandSet();
-            ret.LandRange = lset.UnknownRange1;
+            ret.MapRange = lset.MapRange;
             ret.PlacardId = lset.PlacardId;
-            ret.UnknownRange1 = lset.UnknownRange1;
+            ret.RoomExit = lset.RoomExit;
             ret.InitialPrice = lset.InitialPrice;
             ret.Size = lset.PlotSize;
             ret.PlotIndex = index;
@@ -113,7 +113,8 @@ namespace Housemate
     [StructLayout(LayoutKind.Explicit)]
     public unsafe struct HousingObjectManager
     {
-        [FieldOffset(0x8980)] public fixed ulong objects[400];
+        // [FieldOffset(0x8980)] public fixed ulong objects[400];
+        [FieldOffset(0x112C0)] public fixed ulong objects[600];
     }
 
     [StructLayout(LayoutKind.Explicit)]
